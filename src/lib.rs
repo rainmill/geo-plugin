@@ -13,7 +13,7 @@ mod migrations;
 mod schema;
 pub mod store;
 
-use laterite_core::{Capability, MigrationSet, Module, ModuleId};
+use laterite_core::{MigrationSet, Module, ModuleId};
 
 /// This plugin's entry point. Every Laterite plugin exposes `module()`, so the
 /// generated `plugins-manifest` collects it without naming the type.
@@ -24,17 +24,21 @@ pub fn module() -> Box<dyn Module> {
 /// The Rainmill Geo plugin.
 pub struct GeoModule;
 
+/// What `plugin.yaml` declares: the id, the name and what the plugin needs.
+fn manifest() -> &'static laterite_core::manifest::Manifest {
+    laterite_core::manifest!()
+}
+
 impl Module for GeoModule {
     fn id(&self) -> ModuleId {
-        ModuleId::new(migrations::MODULE_ID)
+        manifest().id()
+    }
+
+    fn manifest(&self) -> Option<&'static laterite_core::manifest::Manifest> {
+        Some(manifest())
     }
 
     fn migrations(&self) -> MigrationSet {
         migrations::migrations()
-    }
-
-    fn requires_db_capabilities(&self) -> &'static [Capability] {
-        const CAPS: &[Capability] = &[Capability::new("postgis")];
-        CAPS
     }
 }

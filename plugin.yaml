@@ -1,0 +1,8 @@
+code: rainmill.geo
+name: Geo
+description: Shapes and points with point-in-polygon, nearest and within-radius queries, area and distance, GeoJSON and WKT.
+author: Rainmill
+homepage: https://github.com/rainmill/geo-plugin
+license: MIT OR Apache-2.0
+requires:
+  database: [postgis]
